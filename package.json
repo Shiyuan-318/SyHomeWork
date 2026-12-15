@@ -1,0 +1,68 @@
+{
+  "name": "syhomework",
+  "productName": "SyHomeWork",
+  "version": "1.0.0",
+  "description": "SyHomeWork —— 按科目记录作业的桌面应用，支持 Markdown、拖入文件生成链接与科目倒计时",
+  "main": "src/main/main.js",
+  "author": "Shiyuan",
+  "license": "CC-BY-NC-SA-4.0",
+  "homepage": "https://github.com/Shiyuan-318/SyHomeWork#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shiyuan-318/SyHomeWork.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shiyuan-318/SyHomeWork/issues"
+  },
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.shiyuan.syhomework",
+    "productName": "SyHomeWork",
+    "copyright": "Copyright © 2026 Shiyuan",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "win": {
+      "icon": "assets/logo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SyHomeWork",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "SyHomeWork-安装包-${version}.${ext}"
+    }
+  }
+}

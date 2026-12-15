@@ -1,0 +1,14 @@
+# 依赖和构建产物
+node_modules/
+dist*/
+out/
+*.log
+
+# 本地运行数据
+homework.json
+homework.json.*
+settings.json
+settings.json.*
+
+# 本地工具的工作目录
+.zwork/

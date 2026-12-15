@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' file: data: https: http:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SyHomeWork</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧：作业列表 -->
+    <aside id="sidebar">
+      <header id="brand">
+        <img src="assets/logo.png" alt="SyHomeWork">
+        <div class="brand-text">
+          <span class="brand-name">SyHomeWork</span>
+          <span class="brand-tag">作业本</span>
+        </div>
+      </header>
+
+      <div id="sidebar-tools">
+        <div class="search">
+          <span class="search-icon"></span>
+          <input id="search" type="search" placeholder="搜索作业内容或标题" autocomplete="off" spellcheck="false" aria-label="搜索作业">
+          <button id="search-clear" type="button" class="search-clear" title="清空搜索" hidden></button>
+        </div>
+        <button id="btn-new" type="button" class="btn-new">
+          <span class="btn-icon"></span>
+          <span>新建作业</span>
+          <kbd>Ctrl N</kbd>
+        </button>
+      </div>
+
+      <nav id="record-list" aria-label="作业列表"></nav>
+
+      <footer id="sidebar-foot">
+        <span id="record-count"></span>
+        <span id="app-version"></span>
+      </footer>
+    </aside>
+
+    <!-- 右侧：当前作业的六个科目 -->
+    <main id="main">
+      <div id="titlebar">
+        <button id="btn-theme" type="button" class="titlebar-button" aria-label="主题" title="主题"></button>
+        <span id="save-state" data-kind="saved"><span class="save-icon"></span><span class="save-text">已自动保存</span></span>
+      </div>
+
+      <header id="main-head">
+        <div class="record-heading">
+          <input id="record-title" type="text" aria-label="作业标题（可直接修改）" spellcheck="false" title="点击修改标题">
+          <div id="record-meta"></div>
+        </div>
+        <div class="main-actions">
+          <!-- 全部科目共用的 Markdown 工具栏，作用于当前正在编辑的科目 -->
+          <div id="md-toolbar" class="md-toolbar" data-empty="true" role="toolbar" aria-label="Markdown 工具栏">
+            <span class="toolbar-target" title="这里的按钮作用于当前正在编辑的科目">
+              <span class="toolbar-target-dot"></span>
+              <span class="toolbar-target-name">未选择科目</span>
+            </span>
+          </div>
+          <div id="mode-switch" class="segmented" role="group" aria-label="全部科目的显示方式">
+            <button type="button" data-mode="edit"><span class="seg-icon"></span>编辑</button>
+            <button type="button" data-mode="preview"><span class="seg-icon"></span>预览</button>
+          </div>
+          <button id="btn-delete" type="button" class="btn-ghost danger" title="删除这份作业">
+            <span class="btn-icon"></span>删除
+          </button>
+        </div>
+      </header>
+
+      <div id="board-wrap">
+        <div id="board"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
