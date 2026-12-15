@@ -64,7 +64,7 @@ SyHomeWork 把每天的作业按数学、语文、英语、物理、化学、地
 
 ## 下载与安装
 
-1. 打开 [Releases 页面](https://github.com/Shiyuan-318/SyHomeWork/releases/latest)，下载 `SyHomeWork-安装包-1.0.0.exe`。
+1. 打开 [Releases 页面](https://github.com/Shiyuan-318/SyHomeWork/releases/latest)，下载 `SyHomeWork-Setup-1.0.0.exe`。
 2. 双击运行安装包，按安装向导选择安装范围（仅当前用户或所有用户）和安装目录。
 3. 安装完成后，可以从桌面或开始菜单的快捷方式打开 SyHomeWork。
 
@@ -116,7 +116,7 @@ npm config set electron_mirror https://npmmirror.com/mirrors/electron/
 npm run dist
 ```
 
-生成的文件在 `dist` 目录中，安装包是 `SyHomeWork-安装包-<版本号>.exe`。打包相关的配置写在 `package.json` 的 `build` 字段中。
+生成的文件在 `dist` 目录中，安装包是 `SyHomeWork-Setup-<版本号>.exe`。打包相关的配置写在 `package.json` 的 `build` 字段中。
 
 ## 目录结构
 

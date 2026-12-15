@@ -62,7 +62,7 @@
       "createStartMenuShortcut": true,
       "shortcutName": "SyHomeWork",
       "deleteAppDataOnUninstall": false,
-      "artifactName": "SyHomeWork-安装包-${version}.${ext}"
+      "artifactName": "SyHomeWork-Setup-${version}.${ext}"
     }
   }
 }
