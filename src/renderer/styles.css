@@ -46,6 +46,8 @@
   /* 其它不随主题变化的量 */
   --radius: 18px;
   --titlebar-h: 48px;
+  --content-size: 24px; /* 卡片里作业内容的字号（编辑和预览相同），可以在右上角调整 */
+  --scale: 1.4118; /* 作业字号相对于 17px 的倍数：科目名称、徽标等跟着一起放大 */
   --focus-ring: rgba(247, 143, 30, 0.18);
   --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC",
     system-ui, sans-serif;
@@ -492,6 +494,49 @@ button {
   color: var(--text);
 }
 
+/* 标题栏上的作业字号调节：A−  24  A+ */
+.font-size-control {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--pill-bg);
+  -webkit-app-region: no-drag;
+}
+
+.font-size-control button {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+
+.font-size-control button:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.font-size-control button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#font-value {
+  color: var(--text-3);
+}
+
 #save-state {
   display: inline-flex;
   align-items: center;
@@ -732,7 +777,7 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 224px;
+  min-height: calc(224px * var(--scale));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: radial-gradient(130% 110% at 100% 0%, color-mix(in srgb, var(--accent) 12%, var(--surface)) 0%, var(--surface) 58%);
@@ -765,26 +810,26 @@ button {
 .card-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 14px 4px 16px;
+  gap: calc(10px * var(--scale));
+  padding: calc(14px * var(--scale)) 14px 4px calc(16px * var(--scale));
 }
 
 .subject-badge {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: calc(34px * var(--scale));
+  height: calc(34px * var(--scale));
+  border-radius: calc(10px * var(--scale));
   background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 72%, #fff), var(--accent));
   box-shadow: 0 5px 12px -5px var(--accent);
   color: #fff;
-  font-size: 15px;
+  font-size: calc(15px * var(--scale));
   font-weight: 700;
 }
 
 .subject-name {
   margin: 0;
-  font-size: 16px;
+  font-size: calc(16px * var(--scale));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -826,13 +871,13 @@ button {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 6px 18px 14px;
+  padding: calc(6px * var(--scale)) calc(18px * var(--scale)) calc(14px * var(--scale));
 }
 
 .card textarea {
   display: block;
   width: 100%;
-  min-height: 150px;
+  min-height: calc(150px * var(--scale));
   margin: 0;
   padding: 0;
   border: 0;
@@ -841,7 +886,7 @@ button {
   background: transparent;
   caret-color: var(--accent);
   color: var(--text);
-  font-size: 15px;
+  font-size: var(--content-size);
   line-height: 1.75;
   user-select: text;
 }
@@ -852,8 +897,8 @@ button {
 
 .card-foot {
   min-height: 28px;
-  padding: 0 18px 11px;
-  font-size: 11.5px;
+  padding: 0 calc(18px * var(--scale)) 11px;
+  font-size: 12.5px;
   color: var(--text-3);
   text-align: right;
 }
@@ -861,8 +906,8 @@ button {
 /* ---------------- Markdown 预览 ---------------- */
 
 .md {
-  min-height: 150px;
-  font-size: 15px;
+  min-height: calc(150px * var(--scale));
+  font-size: var(--content-size);
   line-height: 1.75;
   overflow-wrap: anywhere;
   user-select: text;
@@ -1025,8 +1070,8 @@ button {
 .md-empty {
   display: grid;
   place-items: center;
-  min-height: 150px;
-  font-size: 13.5px;
+  min-height: calc(150px * var(--scale));
+  font-size: calc(15px * var(--scale));
   color: var(--placeholder);
 }
 

@@ -23,7 +23,9 @@ export function createMasonryLayout({ board, scroller, measure, watch = [], gapX
   let boardWidth = board.clientWidth;
 
   function chooseColumns(width) {
-    const fit = Math.floor((width + gapX) / (minColumnWidth + gapX));
+    // minColumnWidth 可以是函数：作业字号变化时，每列需要的最小宽度也随之变化
+    const minimum = typeof minColumnWidth === 'function' ? minColumnWidth() : minColumnWidth;
+    const fit = Math.floor((width + gapX) / (minimum + gapX));
     let columns = Math.max(1, Math.min(maxColumns, items.length, fit));
     // 避免最后只剩一张卡片单独落在下一行（例如 6 张卡片排成 5 + 1）
     if (columns > 1 && items.length % columns === 1) columns -= 1;

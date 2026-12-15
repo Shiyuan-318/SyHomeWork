@@ -55,6 +55,9 @@ const cardModes = new Map();
 let toolbarTarget = null;
 /** 卡片的自动排列 */
 let masonry = null;
+/** 作业字号的设置（允许范围、步长、默认值）以及当前使用的字号 */
+const FONT = window.syhw.fontSizeSettings();
+let fontSize = FONT.value || FONT.default;
 
 const els = {
   search: document.getElementById('search'),
@@ -69,6 +72,9 @@ const els = {
   modeSwitch: document.getElementById('mode-switch'),
   toolbar: document.getElementById('md-toolbar'),
   themeButton: document.getElementById('btn-theme'),
+  fontSmaller: document.getElementById('font-smaller'),
+  fontLarger: document.getElementById('font-larger'),
+  fontValue: document.getElementById('font-value'),
   deleteButton: document.getElementById('btn-delete'),
   boardWrap: document.getElementById('board-wrap'),
   board: document.getElementById('board'),
@@ -430,7 +436,37 @@ function buildBoard() {
     scroller: els.boardWrap,
     measure: (item) => naturalHeightOf(cards.get(item.dataset.subject)),
     watch: content,
+    minColumnWidth: minColumnWidthForFont,
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* 作业字号                                                            */
+/* ------------------------------------------------------------------ */
+
+/** 字号越大，卡片需要越宽，否则一行放不下几个字 */
+function minColumnWidthForFont() {
+  return Math.max(290, Math.round(fontSize * 15));
+}
+
+/** 把字号写入页面样式，并更新右上角按钮的状态（不重新排列、不保存） */
+function paintFontSize() {
+  const style = document.documentElement.style;
+  style.setProperty('--content-size', `${fontSize}px`);
+  style.setProperty('--scale', String(fontSize / 17));
+  els.fontValue.textContent = String(fontSize);
+  els.fontSmaller.disabled = fontSize <= FONT.min;
+  els.fontLarger.disabled = fontSize >= FONT.max;
+}
+
+/** 设置作业字号：更新显示、重新排列卡片，并保存下来 */
+function setFontSize(size) {
+  const next = Math.min(FONT.max, Math.max(FONT.min, size));
+  if (next === fontSize) return;
+  fontSize = next;
+  paintFontSize();
+  masonry.layout();
+  api.saveFontSize(fontSize).catch(() => {});
 }
 
 /**
@@ -1021,6 +1057,30 @@ function bindEvents() {
     if (button) setAllModes(button.dataset.mode);
   });
 
+  // 作业字号：右上角的按钮，以及按住 Ctrl 滚动鼠标滚轮
+  els.fontSmaller.addEventListener('click', () => setFontSize(fontSize - FONT.step));
+  els.fontLarger.addEventListener('click', () => setFontSize(fontSize + FONT.step));
+  els.fontValue.addEventListener('click', () => setFontSize(FONT.default));
+  let wheelDelta = 0;
+  let wheelTimer = null;
+  els.boardWrap.addEventListener(
+    'wheel',
+    (event) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      // 鼠标滚轮每格滚动量较大；触控板会连续产生很小的滚动量，所以先累积，够一定大小再调整一次
+      wheelDelta += event.deltaY;
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => {
+        wheelDelta = 0;
+      }, 200);
+      if (Math.abs(wheelDelta) < 40) return;
+      setFontSize(fontSize + (wheelDelta < 0 ? FONT.step : -FONT.step));
+      wheelDelta = 0;
+    },
+    { passive: false },
+  );
+
   // 科目卡片：右键菜单、边框上的倒计时徽标、预览里的链接
   els.board.addEventListener('contextmenu', (event) => {
     const card = cardOf(event.target);
@@ -1109,6 +1169,8 @@ function bindEvents() {
 async function init() {
   mountStaticIcons();
   buildToolbar();
+  // 先用保存过的字号，再创建卡片，这样页面第一次显示时的字号和排布就是对的
+  paintFontSize();
   buildBoard();
   bindEvents();
   setAllModes('edit');

@@ -1,7 +1,7 @@
 {
   "name": "syhomework",
   "productName": "SyHomeWork",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "SyHomeWork —— 按科目记录作业的桌面应用，支持 Markdown、拖入文件生成链接与科目倒计时",
   "main": "src/main/main.js",
   "author": "Shiyuan",

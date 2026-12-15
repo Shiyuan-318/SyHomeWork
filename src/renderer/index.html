@@ -45,6 +45,12 @@
     <!-- 右侧：当前作业的六个科目 -->
     <main id="main">
       <div id="titlebar">
+        <!-- 作业字体大小：适合投影到大屏幕时放大文字 -->
+        <div class="font-size-control" role="group" aria-label="作业字体大小">
+          <button type="button" id="font-smaller" title="减小作业字体（按住 Ctrl 滚动鼠标滚轮也可以调整）">A−</button>
+          <button type="button" id="font-value" title="当前的作业字体大小，点击恢复默认">24</button>
+          <button type="button" id="font-larger" title="增大作业字体（按住 Ctrl 滚动鼠标滚轮也可以调整）">A+</button>
+        </div>
         <button id="btn-theme" type="button" class="titlebar-button" aria-label="主题" title="主题"></button>
         <span id="save-state" data-kind="saved"><span class="save-icon"></span><span class="save-text">已自动保存</span></span>
       </div>

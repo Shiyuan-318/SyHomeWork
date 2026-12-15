@@ -31,6 +31,10 @@ contextBridge.exposeInMainWorld(
     getTheme: () => ipcRenderer.invoke('theme:get'),
     /** 设置主题，返回设置后的主题状态 */
     setTheme: (value) => ipcRenderer.invoke('theme:set', value),
+    /** 作业字号的设置：{ min, max, step, default, value }，value 为 null 表示还没有保存过 */
+    fontSizeSettings: () => ipcRenderer.sendSync('font-size:initial'),
+    /** 保存作业字号 */
+    saveFontSize: (value) => ipcRenderer.invoke('font-size:save', value),
     /** 取得拖拽事件中 File 对象对应的本地路径 */
     pathForFile: (file) => {
       try {

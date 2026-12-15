@@ -7,7 +7,7 @@
 <p align="center">按科目记录作业的桌面应用，支持 Markdown、文件链接与倒计时</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.0.0-f78f1e" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Version-1.1.0-f78f1e" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2B-3d7eff" alt="Platform: Windows 10 and later">
   <img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-2fb26b" alt="License: CC BY-NC-SA 4.0">
 </p>
@@ -62,9 +62,16 @@ SyHomeWork 把每天的作业按数学、语文、英语、物理、化学、地
 - 界面默认跟随系统的浅色或深色设置。
 - 点击右上角的主题按钮，可以选择「跟随系统」「浅色」或「深色」，选择会被记住。
 
+**作业字号**
+
+- 作业内容的默认字号是 24px，科目名称会随字号一起放大，方便投影到教室的大屏幕上让全班看清。
+- 点击右上角的「A−」「A+」可以减小或增大字号（16px 到 48px），按住 `Ctrl` 滚动鼠标滚轮也可以调整，
+  点击中间的数字可以恢复默认。调整结果会被记住。
+- 字号变大时卡片会自动变宽，保证每一行都能放下足够的文字。
+
 ## 下载与安装
 
-1. 打开 [Releases 页面](https://github.com/Shiyuan-318/SyHomeWork/releases/latest)，下载 `SyHomeWork-Setup-1.0.0.exe`。
+1. 打开 [Releases 页面](https://github.com/Shiyuan-318/SyHomeWork/releases/latest)，下载 `SyHomeWork-Setup-1.1.0.exe`。
 2. 双击运行安装包，按安装向导选择安装范围（仅当前用户或所有用户）和安装目录。
 3. 安装完成后，可以从桌面或开始菜单的快捷方式打开 SyHomeWork。
 
@@ -82,12 +89,13 @@ SyHomeWork 把每天的作业按数学、语文、英语、物理、化学、地
 | `Ctrl + E` | 全部科目切换编辑 / 预览 |
 | `Ctrl + S` | 立即保存 |
 | `Ctrl + B` / `Ctrl + I` | 加粗 / 倾斜选中的文字 |
-| `Ctrl` 和 `+` / `-` / `0` | 放大 / 缩小 / 恢复界面 |
+| `Ctrl` 和 `+` / `-` / `0` | 放大 / 缩小 / 恢复整个界面 |
+| `Ctrl` + 鼠标滚轮 | 调整作业字体的大小 |
 | `Esc` | 清空搜索框，或退出当前输入框 |
 
 ## 数据保存位置
 
-作业数据保存在系统提供的用户数据目录下的 `homework.json` 文件中，主题选择保存在同一目录下的 `settings.json` 中：
+作业数据保存在系统提供的用户数据目录下的 `homework.json` 文件中，主题和作业字号保存在同一目录下的 `settings.json` 中：
 
 - Windows：`C:\Users\<用户名>\AppData\Roaming\SyHomeWork\`
 

@@ -17,6 +17,7 @@ const {
   net,
   Notification,
   protocol,
+  screen,
   shell,
 } = require('electron');
 const fs = require('node:fs');
@@ -32,7 +33,7 @@ const MARKED_DIR = path.dirname(require.resolve('marked'));
 const MARKED_FILES = new Set(['marked.esm.js', 'marked.esm.js.map']);
 const DATA_FILE = path.join(app.getPath('userData'), 'homework.json');
 const DATA_MAX_BYTES = 16 * 1024 * 1024;
-/** 与作业数据分开保存的软件设置（目前只有主题） */
+/** 与作业数据分开保存的软件设置（主题、作业字号） */
 const SETTINGS_FILE = path.join(app.getPath('userData'), 'settings.json');
 
 /** 自定义协议：app://syhomework/... */
@@ -50,6 +51,12 @@ const CHROME_COLORS = {
 
 /** 主题的可选值：跟随系统 / 浅色 / 深色 */
 const THEMES = ['system', 'light', 'dark'];
+
+/** 作业内容字号的默认值、允许范围和每次调整的步长（像素） */
+const FONT_SIZE = Object.freeze({ min: 16, max: 48, step: 2, default: 24 });
+
+/** 窗口的默认大小；屏幕较小时按屏幕的可用区域缩小 */
+const WINDOW_SIZE = Object.freeze({ width: 1500, height: 960, margin: 60 });
 
 /** 出于安全考虑，不允许通过链接直接打开的可执行文件类型 */
 const BLOCKED_EXTENSIONS = new Set([
@@ -329,6 +336,21 @@ function registerIpc() {
     return themeState();
   });
 
+  /** 启动时同步读取作业字号的设置，这样页面第一次显示时就能用上保存过的字号 */
+  ipcMain.on('font-size:initial', (event) => {
+    const saved = Number(loadSettings().fontSize);
+    const valid = Number.isInteger(saved) && saved >= FONT_SIZE.min && saved <= FONT_SIZE.max;
+    event.returnValue = { ...FONT_SIZE, value: valid ? saved : null };
+  });
+
+  ipcMain.handle('font-size:save', (_event, value) => {
+    if (!Number.isInteger(value) || value < FONT_SIZE.min || value > FONT_SIZE.max) {
+      throw new Error('字号超出允许的范围');
+    }
+    saveSettings({ ...loadSettings(), fontSize: value });
+    return value;
+  });
+
   /** 渲染进程已把未保存的内容写入磁盘，可以继续关闭窗口 */
   ipcMain.handle('app:flushed', () => {
     if (finishPendingClose) finishPendingClose();
@@ -393,9 +415,11 @@ function requestClose() {
 
 function createWindow() {
   const colors = chromeColors();
+  // 屏幕较小时，窗口不超出屏幕的可用区域
+  const workArea = screen.getPrimaryDisplay().workAreaSize;
   mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 840,
+    width: Math.max(1000, Math.min(WINDOW_SIZE.width, workArea.width - WINDOW_SIZE.margin)),
+    height: Math.max(640, Math.min(WINDOW_SIZE.height, workArea.height - WINDOW_SIZE.margin)),
     minWidth: 1000,
     minHeight: 640,
     show: false,
